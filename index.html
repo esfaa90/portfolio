@@ -7,14 +7,18 @@
   <style>
     :root {
       --bg: #0f1115;
-      --card: #181b22;
+      --card: #171a21;
+      --card-2: #1d212a;
       --border: #2a2f3a;
       --text: #e8eaf0;
       --muted: #a3a9b7;
       --accent: #7cc4ff;
+      --accent-2: #b69cff;
     }
 
     * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -24,51 +28,265 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       font-size: 1.15rem;
       line-height: 1.65;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ---------- Background: glows + dot grid ---------- */
+
+    /* Two big blurred colour blobs fixed behind the content */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(40rem 40rem at 10% -10%, rgba(124, 196, 255, 0.14), transparent 60%),
+        radial-gradient(35rem 35rem at 100% 30%, rgba(182, 156, 255, 0.12), transparent 60%);
+    }
+
+    /* Faint dot grid, faded out towards the bottom with a mask */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+      background-size: 24px 24px;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 75%);
+      mask-image: linear-gradient(to bottom, #000 0%, transparent 75%);
     }
 
     main {
-      max-width: 52rem;
+      max-width: 64rem;
       margin: 0 auto;
-      padding: 3rem 1rem 4rem;
+      padding: 4rem 1rem 3rem;
     }
 
-    header { margin-bottom: 3rem; }
-
-    h1 {
-      font-size: clamp(2.25rem, 7vw, 3.5rem);
-      line-height: 1.1;
-      margin: 0 0 0.5rem;
-    }
-
-    .tagline {
-      color: var(--accent);
-      font-size: 1.25rem;
-      margin: 0;
-    }
+    section { margin-bottom: 4rem; }
 
     h2 {
       font-size: 1.6rem;
-      margin: 0 0 1rem;
+      margin: 0 0 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
     }
 
-    section { margin-bottom: 3rem; }
+    /* Short accent line before each section title */
+    h2::before {
+      content: "";
+      width: 1.5rem;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
 
-    .about p { margin: 0; color: var(--muted); }
+    a {
+      color: var(--accent);
+      text-underline-offset: 3px;
+    }
+
+    a:hover { color: #fff; }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* ---------- Hero ---------- */
+
+    header { margin-bottom: 4.5rem; }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .avatar {
+      width: 4.5rem;
+      height: 4.5rem;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--bg);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 0 4px rgba(124, 196, 255, 0.15);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      line-height: 1.05;
+      margin: 0;
+    }
+
+    .tagline {
+      font-size: 1.35rem;
+      color: var(--muted);
+      max-width: 38rem;
+      margin: 0 0 1.5rem;
+    }
+
+    .tagline strong { color: var(--text); }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(23, 26, 33, 0.8);
+      margin-bottom: 1.5rem;
+    }
+
+    .status .dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: #5ee69a;
+      box-shadow: 0 0 8px #5ee69a;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      min-height: 44px; /* comfortable tap target on phones */
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover { background: #fff; color: var(--bg); }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover { border-color: var(--accent); color: var(--text); }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    /* ---------- About ---------- */
+
+    .about-grid {
+      display: grid;
+      gap: 1.5rem;
+      /* Two columns on wide screens, one on phones */
+      grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+      align-items: start;
+    }
+
+    .about-grid > p { margin: 0; color: var(--muted); }
+
+    .facts {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin: 0;
+    }
+
+    .facts div {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .facts div:last-child { border-bottom: 0; }
+
+    .facts dt { color: var(--muted); }
+
+    .facts dd { margin: 0; text-align: right; font-weight: 600; }
+
+    /* ---------- Skills ---------- */
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .chips li {
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--card);
+      font-size: 1rem;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .chips li:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ---------- Projects ---------- */
 
     .projects {
       display: grid;
       gap: 1.25rem;
       /* Cards stack on phones and sit side by side on wider screens */
-      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
     }
 
     .card {
-      background: var(--card);
+      background: linear-gradient(180deg, var(--card-2), var(--card));
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 1.5rem;
       display: flex;
       flex-direction: column;
+      position: relative;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .icon {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(124, 196, 255, 0.1);
+      color: var(--accent);
+    }
+
+    .icon svg { width: 1.6rem; height: 1.6rem; }
+
+    .num {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--border);
+      font-variant-numeric: tabular-nums;
     }
 
     .card h3 {
@@ -78,28 +296,40 @@
 
     .card p {
       color: var(--muted);
-      margin: 0 0 1.25rem;
+      margin: 0 0 1rem;
       flex: 1;
     }
 
-    a {
-      color: var(--accent);
-      text-underline-offset: 3px;
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.25rem;
     }
 
-    a:hover, a:focus-visible { color: #fff; }
-
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-      border-radius: 4px;
+    .tags li {
+      font-size: 0.85rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(182, 156, 255, 0.12);
+      color: var(--accent-2);
     }
+
+    /* ---------- Footer ---------- */
 
     footer {
       border-top: 1px solid var(--border);
       padding-top: 1.5rem;
       color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
     }
+
+    footer p { margin: 0; }
 
     /* ---------- Motion ---------- */
 
@@ -117,14 +347,22 @@
       to { background-position: 300% 0; }
     }
 
+    /* Status dot gently pulses */
+    .status .dot { animation: pulse 2s ease-in-out infinite; }
+
+    @keyframes pulse {
+      50% { opacity: 0.4; }
+    }
+
     /* Sections fade up one after another on page load */
     header, section, footer {
       opacity: 0;
       animation: fade-up 0.7s ease-out forwards;
     }
-    section.about { animation-delay: 0.15s; }
+    section:nth-of-type(1) { animation-delay: 0.15s; }
     section:nth-of-type(2) { animation-delay: 0.3s; }
-    footer { animation-delay: 0.45s; }
+    section:nth-of-type(3) { animation-delay: 0.45s; }
+    footer { animation-delay: 0.6s; }
 
     @keyframes fade-up {
       from { opacity: 0; transform: translateY(16px); }
@@ -153,49 +391,104 @@
 
     /* Respect the OS "reduce motion" setting: show everything, animate nothing */
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       *, *::before, *::after {
         animation: none !important;
         transition: none !important;
       }
       header, section, footer { opacity: 1; }
-      .card:hover, .card:focus-within { transform: none; }
+      .card:hover, .card:focus-within, .btn:hover { transform: none; }
     }
   </style>
 </head>
-<body>
+<body id="top">
   <main>
     <header>
-      <h1>Rafa Athaya</h1>
-      <p class="tagline">Software Engineering Student</p>
+      <div class="hero-top">
+        <div class="avatar" aria-hidden="true">RA</div>
+        <h1>Rafa Athaya</h1>
+      </div>
+      <div class="status"><span class="dot" aria-hidden="true"></span> Learning backend development</div>
+      <p class="tagline">
+        <strong>Software Engineering student</strong> building small tools,
+        browser games and whatever else I wish existed.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#projects">See projects</a>
+        <a class="btn btn-ghost" href="#">GitHub</a>
+      </div>
     </header>
 
     <section class="about">
       <h2>About</h2>
-      <p>
-        I'm a Software Engineering student who likes building small, useful tools.
-        Most of my projects start as something I wanted for myself and grow from there.
-        Right now I'm focusing on writing clean code and learning backend development.
-      </p>
+      <div class="about-grid">
+        <p>
+          I'm a Software Engineering student who likes building small, useful tools.
+          Most of my projects start as something I wanted for myself and grow from there.
+          Right now I'm focusing on writing clean code and learning backend development.
+        </p>
+        <dl class="facts">
+          <div><dt>Studying</dt><dd>Software Engineering</dd></div>
+          <div><dt>Focus</dt><dd>Backend development</dd></div>
+          <div><dt>Building</dt><dd>Game Tabs</dd></div>
+        </dl>
+      </div>
     </section>
 
     <section>
+      <h2>Skills</h2>
+      <ul class="chips">
+        <li>C++</li>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Git</li>
+        <li>CMake</li>
+      </ul>
+    </section>
+
+    <section id="projects">
       <h2>Projects</h2>
       <div class="projects">
         <article class="card">
+          <div class="card-head">
+            <div class="icon" aria-hidden="true">
+              <!-- Two arrows swapping: "convert" -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg>
+            </div>
+            <span class="num">01</span>
+          </div>
           <h3>File Conversion Suite</h3>
           <p>A set of tools that convert files between common formats in one place.</p>
+          <ul class="tags"><li>C++</li><li>CMake</li></ul>
           <a href="#">View project</a>
         </article>
 
         <article class="card">
+          <div class="card-head">
+            <div class="icon" aria-hidden="true">
+              <!-- 3x3 grid with a flag: Minesweeper -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+            </div>
+            <span class="num">02</span>
+          </div>
           <h3>Game Tabs</h3>
           <p>Browser game collection, starting with a playable Minesweeper.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
           <a href="#">View project</a>
         </article>
 
         <article class="card">
+          <div class="card-head">
+            <div class="icon" aria-hidden="true">
+              <!-- Terminal prompt: CLI app -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-5-6-5"/><path d="M12 19h8"/></svg>
+            </div>
+            <span class="num">03</span>
+          </div>
           <h3>Task Tracker CLI</h3>
           <p>A command-line to-do app that saves tasks to a local file.</p>
+          <ul class="tags"><li>C++</li></ul>
           <a href="#">View project</a>
         </article>
       </div>
@@ -203,6 +496,7 @@
 
     <footer>
       <p>Contact: <a href="#">GitHub</a></p>
+      <p><a href="#top">Back to top &uarr;</a></p>
     </footer>
   </main>
 </body>
