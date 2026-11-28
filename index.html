@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rafa Athaya</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --border: #2a2f3a;
+      --text: #e8eaf0;
+      --muted: #a3a9b7;
+      --accent: #7cc4ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      /* System font stack: uses the OS's own UI font, nothing downloaded */
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 1.15rem;
+      line-height: 1.65;
+    }
+
+    main {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: 3rem 1rem 4rem;
+    }
+
+    header { margin-bottom: 3rem; }
+
+    h1 {
+      font-size: clamp(2.25rem, 7vw, 3.5rem);
+      line-height: 1.1;
+      margin: 0 0 0.5rem;
+    }
+
+    .tagline {
+      color: var(--accent);
+      font-size: 1.25rem;
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin: 0 0 1rem;
+    }
+
+    section { margin-bottom: 3rem; }
+
+    .about p { margin: 0; color: var(--muted); }
+
+    .projects {
+      display: grid;
+      gap: 1.25rem;
+      /* Cards stack on phones and sit side by side on wider screens */
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin: 0 0 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin: 0 0 1.25rem;
+      flex: 1;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 3px;
+    }
+
+    a:hover, a:focus-visible { color: #fff; }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      color: var(--muted);
+    }
+
+    /* ---------- Motion ---------- */
+
+    /* Animated gradient on the name: a wide gradient slides behind clipped text */
+    h1 {
+      background: linear-gradient(90deg, #7cc4ff, #b69cff, #ff9cc8, #7cc4ff);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 8s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 300% 0; }
+    }
+
+    /* Sections fade up one after another on page load */
+    header, section, footer {
+      opacity: 0;
+      animation: fade-up 0.7s ease-out forwards;
+    }
+    section.about { animation-delay: 0.15s; }
+    section:nth-of-type(2) { animation-delay: 0.3s; }
+    footer { animation-delay: 0.45s; }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* Cards lift and glow on hover, or when their link has keyboard focus */
+    .card {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover, .card:focus-within {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 30px rgba(124, 196, 255, 0.15);
+    }
+
+    /* The arrow after each project link slides right on hover */
+    .card a::after {
+      content: " \2192";
+      display: inline-block;
+      transition: transform 0.25s ease;
+    }
+    .card:hover a::after, .card a:focus-visible::after {
+      transform: translateX(4px);
+    }
+
+    /* Respect the OS "reduce motion" setting: show everything, animate nothing */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      header, section, footer { opacity: 1; }
+      .card:hover, .card:focus-within { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Rafa Athaya</h1>
+      <p class="tagline">Software Engineering Student</p>
+    </header>
+
+    <section class="about">
+      <h2>About</h2>
+      <p>
+        I'm a Software Engineering student who likes building small, useful tools.
+        Most of my projects start as something I wanted for myself and grow from there.
+        Right now I'm focusing on writing clean code and learning backend development.
+      </p>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="projects">
+        <article class="card">
+          <h3>File Conversion Suite</h3>
+          <p>A set of tools that convert files between common formats in one place.</p>
+          <a href="#">View project</a>
+        </article>
+
+        <article class="card">
+          <h3>Game Tabs</h3>
+          <p>Browser game collection, starting with a playable Minesweeper.</p>
+          <a href="#">View project</a>
+        </article>
+
+        <article class="card">
+          <h3>Task Tracker CLI</h3>
+          <p>A command-line to-do app that saves tasks to a local file.</p>
+          <a href="#">View project</a>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <p>Contact: <a href="#">GitHub</a></p>
+    </footer>
+  </main>
+</body>
+</html>
